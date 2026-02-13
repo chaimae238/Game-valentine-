@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Game 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Poppins', sans-serif;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+.container {
+    z-index:2;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+p {
+    font-size:18px;
+}
+
+.buttons {
+    margin-top:20px;
+}
+
+button {
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yes {
+    background:white;
+    color:#ff4b7d;
+    font-weight:bold;
+}
+
+#no {
+    background:black;
+    color:white;
+    position:absolute;
+}
+
+#message {
+    margin-top:25px;
+    font-size:22px;
+    display:none;
+    font-family:'Pacifico', cursive;
+}
+
+#openHeart {
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:white;
+    color:#ff4b7d;
+    font-weight:bold;
+    display:none;
+}
+
+/* animation coeurs */
+.heart {
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity:1; }
+    100% { transform: translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hello ❤️</h1>
+    <p>Will you be my Valentine ?</p>
+
+    <div class="buttons">
+        <button id="yes">YES 💖</button>
+        <button id="no">NO 😜</button>
+    </div>
+
+    <div id="message">I knew it 😍❤️</div>
+    <button id="openHeart">Open my heart 💖</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+const openHeartBtn = document.getElementById("openHeart");
+
+// bouton NO qui fuit
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// bouton YES
+yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+
+    setTimeout(() => {
+        openHeartBtn.style.display = "inline-block";
+    }, 1000);
+});
+
+// message secret lettre par lettre
+openHeartBtn.addEventListener("click", () => {
+    openHeartBtn.style.display = "none";
+
+    const secretText = `Kbida happy valentine lah ykhalina baediyatna kont bghit ndawzouh ensemble mais🤷🏼‍♀️wtwahchtek bzeeeeeeeeeeeeef`;
+
+    let i = 0;
+    const interval = setInterval(() => {
+        if(i < secretText.length){
+            message.innerHTML += secretText[i];
+            i++;
+        } else {
+            clearInterval(interval);
+        }
+    }, 50);
+});
+
+// cœurs animés
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
